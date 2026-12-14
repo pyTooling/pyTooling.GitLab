@@ -30,3 +30,9 @@ Version 0.x (2026)
    * :class:`~pyTooling.GitLab.PipelineFile.NeedKind` is a plain :class:`~enum.Enum` with integer values instead of a
      :class:`~pyTooling.Common.StringEnum`, as its values are neither read from nor written to text; a message names
      a member by its name.
+
+   .. rubric:: Documentation
+
+   * The documentation is built with pyTooling.Sphinx 1.2: the dependency tables read the license overrides shared by
+     every repository (:gh:`pyTooling/PackageOverrides <pyTooling/PackageOverrides>`); they state every package
+     :file:`doc/Dependency.PackageOverrides.yaml` named, so the file is removed.
