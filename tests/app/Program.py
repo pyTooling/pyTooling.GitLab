@@ -188,7 +188,7 @@ class PipelineCommand(ProgramMixin, ApplicationTestcase):
 		"""
 		result = self.RunEntrypoint("pipeline", "--gitlab-pipeline-id=1", environment={"CI_PROJECT_ID": None})
 
-		self.assertExitCode(result, 2)
+		self.assertExitCode(result, TerminalApplication.COMMAND_LINE_ERROR_EXIT_CODE)
 		output = self.Output(result)
 		self.assertIn("No project given.", output)
 		self.assertIn("$CI_PROJECT_ID", output)
@@ -202,7 +202,7 @@ class PipelineCommand(ProgramMixin, ApplicationTestcase):
 		"""
 		result = self.RunEntrypoint("pipeline", "--gitlab-project=group/project", "--gitlab-pipeline-id=latest")
 
-		self.assertExitCode(result, 2)
+		self.assertExitCode(result, TerminalApplication.COMMAND_LINE_ERROR_EXIT_CODE)
 		self.assertIn("Pipeline 'latest' isn't a number.", self.Output(result))
 
 

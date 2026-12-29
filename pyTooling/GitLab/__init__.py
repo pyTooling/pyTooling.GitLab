@@ -43,7 +43,7 @@ __author__ =            "Patrick Lehmann"
 __email__ =             "Paebbels@gmail.com"
 __copyright__ =         "2026-2026, Patrick Lehmann"
 __license__ =           "Apache License, Version 2.0"
-__version__ =           "0.1.0"
+__version__ =           "0.2.0"
 __keywords__ =          ["GitLab", "GitLab CI/CD", "Pipeline", "CI", "Trace", "OpenTelemetry", "OTLP"]
 __project_url__ =       "https://github.com/pyTooling/pyTooling.GitLab"
 __documentation_url__ = "https://pyTooling.github.io/pyTooling.GitLab"
@@ -1605,7 +1605,7 @@ class DownstreamPipeline(CIWorkflow, StatusMixin, JobMixin, PipelineContentsMixi
 
 		reference = None
 		if (projectID := bridge.get("pipeline", {}).get("project_id", None)) is not None and url is not None:
-			if summary.get("project_id", None) not in (None, projectID):
+			if (summaryProjectID := summary.get("project_id", None)) is not None and summaryProjectID != projectID:
 				reference = str(url.Path).strip("/").partition("/-/")[0]
 
 		return {

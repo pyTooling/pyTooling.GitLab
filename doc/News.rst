@@ -10,7 +10,19 @@ release.
 Version 0.x (2026)
 ******************
 
-.. topic:: :gh:`v0.1.0 - unreleased <pyTooling/pyTooling.GitLab/releases/v0.1.0>`
+.. topic:: :gh:`v0.2.0 - unreleased <pyTooling/pyTooling.GitLab/releases/v0.2.0>`
+
+   .. rubric:: Changes
+
+   * pyTooling 10.11 is required.
+
+   .. rubric:: Documentation
+
+   * The documentation is built with pyTooling.Sphinx 1.3: the dependency tables read the license overrides shared by
+     every repository (:gh:`pyTooling/PackageOverrides <pyTooling/PackageOverrides>`); they state every package
+     :file:`doc/Dependency.PackageOverrides.yaml` named, so the file is removed.
+
+.. topic:: :gh:`v0.1.0 - 29.10.2026 <pyTooling/pyTooling.GitLab/releases/v0.1.0>`
 
    .. rubric:: New Features
 

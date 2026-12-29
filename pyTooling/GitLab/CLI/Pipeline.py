@@ -239,21 +239,21 @@ class PipelineHandlers(metaclass=ExtendedType, mixin=True):
 		if project is None:
 			self.WriteError("No project given.")
 			self.WriteErrorNote(f"Set '--gitlab-project=group/project', or ${self.ENVIRONMENT_PROJECT}.")
-			self.Exit(2)
+			self.Exit(self.COMMAND_LINE_ERROR_EXIT_CODE)
 		elif project.strip("/") == "" or "" in project.split("/"):
 			self.WriteError(f"Project '{project}' is neither a path nor an identifier.")
 			self.WriteErrorNote("E.g. '--gitlab-project=gitlab-org/gitlab-development-kit' or '--gitlab-project=74823'.")
-			self.Exit(2)
+			self.Exit(self.COMMAND_LINE_ERROR_EXIT_CODE)
 
 		pipelineID = args.gitlabPipelineID if args.gitlabPipelineID is not None else getenv(self.ENVIRONMENT_PIPELINE_ID)
 		if pipelineID is None:
 			self.WriteError("No pipeline given.")
 			self.WriteErrorNote(f"Set '--gitlab-pipeline-id=<ID>', or ${self.ENVIRONMENT_PIPELINE_ID}.")
-			self.Exit(2)
+			self.Exit(self.COMMAND_LINE_ERROR_EXIT_CODE)
 		elif not pipelineID.isdigit():
 			self.WriteError(f"Pipeline '{pipelineID}' isn't a number.")
 			self.WriteErrorNote("It is the number in the pipeline's URL: .../-/pipelines/2954836704.")
-			self.Exit(2)
+			self.Exit(self.COMMAND_LINE_ERROR_EXIT_CODE)
 
 		if (apiURL := args.gitlabAPIURL) is None:
 			apiURL = getenv(self.ENVIRONMENT_API_URL, str(GITLAB_API_URL))
