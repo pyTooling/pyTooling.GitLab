@@ -168,7 +168,7 @@ def main() -> NoReturn:
 
 		for note in getattr(ex, "__notes__", ()) or ():
 			program.WriteLineToStdErr(f"{{DARK_YELLOW}} [NOTE] {note}{{NOCOLOR}}".format(**program.FOREGROUND))
-		program.Exit(1)
+		program.Exit(program.ERROR_EXIT_CODE)
 	except ExceptionBase as ex:
 		program.PrintExceptionBase(ex)
 	except NotImplementedError as ex:
