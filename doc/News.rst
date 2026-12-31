@@ -18,7 +18,7 @@ Version 0.x (2026)
 
    .. rubric:: Documentation
 
-   * The documentation is built with pyTooling.Sphinx 1.3: the dependency tables read the license overrides shared by
+   * The documentation is built with pyTooling.Sphinx 1.6: the dependency tables read the license overrides shared by
      every repository (:gh:`pyTooling/PackageOverrides <pyTooling/PackageOverrides>`); they state every package
      :file:`doc/Dependency.PackageOverrides.yaml` named, so the file is removed.
 
