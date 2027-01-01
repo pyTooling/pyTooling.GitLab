@@ -137,3 +137,36 @@ A directive of another module reaches the domain with ``self.env.get_domain("glc
 
 A directive is added to the domain with
 :meth:`Sphinx.add_directive_to_domain <sphinx.application.Sphinx.add_directive_to_domain>`.
+
+
+.. _GLCI/Competitors:
+
+Competing Solutions
+*******************
+
+.. _GLCI/Competitors/gitlab-ci-docs:
+
+gitlab-ci-docs
+==============
+
+Source: :gh:`gitlab-ci-docs <martin356/gitlab-ci-docs>`, on PyPI as :pypi:`gitlab-ci-docs`. Version 0.1.0b3, compared
+in January 2027.
+
+.. rubric:: Disadvantages
+
+* It is a command line program and a Python function writing an HTML table into a :file:`README.md`, not a part of a
+  Sphinx build.
+* The table lists the variables of the ``workflow`` section, and with an option the global variables. Inputs and jobs
+  aren't documented.
+* A variable's type, options and whether it is required are written as a comment of its own format behind the variable,
+  not taken from GitLab's ``spec:inputs`` or a variable's ``description`` and ``options``.
+
+.. rubric:: Standoff
+
+* It reads the variables and their values from the pipeline file.
+* Text written by hand is kept beside the generated one.
+
+.. rubric:: Advantages
+
+* The :file:`README.md` is rendered by GitLab itself, next to the pipeline file.
+* Each rule of the ``workflow`` section is listed with its condition and the variables it sets.
