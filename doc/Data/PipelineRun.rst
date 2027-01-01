@@ -205,3 +205,38 @@ pipelines without its child pipelines, which belong to the pipeline that trigger
 
    # main: 1 pipeline(s)
    # refs/merge-requests/6293/merge: 1 pipeline(s)
+
+
+.. _DATA/PipelineRun/Competitors:
+
+Competing Solutions
+*******************
+
+.. _DATA/PipelineRun/Competitors/python-gitlab:
+
+python-gitlab
+=============
+
+Source: :gh:`python-gitlab <python-gitlab/python-gitlab>`, on PyPI as :pypi:`python-gitlab`. Version 9.1.0, compared in
+January 2027.
+
+.. rubric:: Disadvantages
+
+* It needs the packages ``requests`` and ``requests-toolbelt``, and is licensed under the LGPL-3.0.
+* A pipeline's `jobs and bridges <https://python-gitlab.readthedocs.io/en/stable/gl_objects/pipelines_and_jobs.html>`__
+  are flat lists of ``ProjectPipelineJob`` and ``ProjectPipelineBridge`` objects in the shape of the REST API's
+  payloads. A matrix is only part of a job's name - ``test: [3.14, linux]`` -, and a child pipeline is read with its
+  own request.
+* The times and the status are strings.
+* A pipeline is not converted into a :ref:`trace <VIS/PipelineTrace>`.
+
+.. rubric:: Standoff
+
+* It reads a pipeline, its jobs and the pipelines it started, without a token for a public project.
+
+.. rubric:: Advantages
+
+* It covers many more parts of the REST API, including writes, e.g. retrying a job or starting a pipeline.
+* It reads the log, the artifacts and the test report of a job or pipeline.
+* It sends synchronous and asynchronous requests to the GraphQL API.
+* Its program :program:`gitlab` calls the REST API from the command line.
