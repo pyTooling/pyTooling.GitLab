@@ -417,7 +417,69 @@ consumer can point at the place a finding comes from. A malformed file raises
 Competing Solutions
 *******************
 
-The packages below check a pipeline file, or write one. None of them reads a pipeline's run.
+pydantic-gitlab and gitlab-cicd-python-wrapper read a pipeline file into an object model, as pyTooling.GitLab does. The
+other packages check a pipeline file, or write one. None of them reads a pipeline's run.
+
+.. _DATA/PipelineFile/Competitors/pydantic-gitlab:
+
+pydantic-gitlab
+===============
+
+Source: :gh:`pydantic-gitlab <johnlepikhin/pydantic-gitlab>`, on PyPI as :pypi:`pydantic-gitlab`. Version 0.2.5,
+compared in January 2027.
+
+.. rubric:: Disadvantages
+
+* Its model knows neither the line of an element nor its parent.
+* ``extends`` isn't resolved, included files aren't read, and a hidden job is a dictionary. A reference within a
+  referred key isn't resolved.
+* Its YAML loader reads a single document. So a program splits a file having a header with ``spec``.
+* It doesn't find jobs needing each other in a cycle, and rejects a need of a job in a parent pipeline.
+
+.. rubric:: Standoff
+
+* It reads a pipeline file into objects: the inputs, the variables, the includes, the workflow and the jobs with their
+  rules and needs.
+* It replaces a ``!reference`` tag by the key it refers to.
+* It can check that a job needs only jobs of the file.
+
+.. rubric:: Advantages
+
+* It writes a pipeline file. So a program can change a file, or create a new one. Comments are lost.
+* Its model has more keys of a job, e.g. ``cache``, ``artifacts``, ``release`` and ``retry``, and keeps unknown ones.
+* It runs on Python 3.9 or newer.
+
+
+.. _DATA/PipelineFile/Competitors/gitlab-cicd-python-wrapper:
+
+gitlab-cicd-python-wrapper
+==========================
+
+Source: :gh:`gitlab-cicd-python-wrapper <szymonrychu/gitlab-cicd-python-wrapper>`, on PyPI as
+:pypi:`gitlab-cicd-python-wrapper`. Version 0.0.46, compared in January 2027.
+
+.. rubric:: Disadvantages
+
+* Its model knows neither the line of an element nor its parent.
+* ``extends`` and ``!reference`` aren't resolved, and included files aren't read.
+* The names in ``needs`` aren't checked.
+* It rejects some forms GitLab allows, e.g. a ``script`` of a single string, a number as value of a variable, or the
+  keys ``only`` and ``except``.
+* A file it has read is written back as it was read. A change of the model isn't written.
+
+.. rubric:: Standoff
+
+* It reads a pipeline file into objects: the variables, the workflow and the jobs with their rules and needs.
+* It reads the template of a component with its inputs, and checks that a default is one of the options.
+
+.. rubric:: Advantages
+
+* It writes a pipeline file created by a program. Writing a file it has read keeps the comments.
+* It checks the values given to a component's inputs, and inserts them into the jobs. So a program gets the pipeline a
+  component creates.
+* Its model has more keys of a job, e.g. ``cache``, ``artifacts`` and ``secrets``. An unknown key is an error.
+* It has a command line program and a pre-commit hook checking a file.
+
 
 .. _DATA/PipelineFile/Competitors/JSONSchema:
 

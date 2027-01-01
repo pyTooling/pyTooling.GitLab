@@ -144,6 +144,38 @@ A directive is added to the domain with
 Competing Solutions
 *******************
 
+.. _GLCI/Competitors/gitlab-docs:
+
+gitlab-docs
+===========
+
+Source: :pypi:`gitlab-docs`. Version 1.0.5, compared in January 2027.
+
+.. rubric:: Disadvantages
+
+* It is a command line program writing Markdown, e.g. into a :file:`README.md`, not a part of a Sphinx build.
+* The tables are generated completely. A description longer than the one in the file can't be added to an input or a
+  job.
+* An input has no column for its type or whether it's required. Its keys are shown as a Python dictionary, e.g.
+  ``{'default': 'test'}``.
+* A ``!reference`` tag is shown as ``None``, and a job lacks the keys it gets by ``extends``.
+* It draws no graph of the jobs.
+
+.. rubric:: Standoff
+
+* It reads the inputs and the variables with their descriptions and options from the pipeline file, and writes them as
+  tables.
+* It lists the files a file includes, and reads the local ones.
+* Text written by hand is kept beside the generated one.
+
+.. rubric:: Advantages
+
+* The Markdown file is rendered by GitLab itself, next to the pipeline file.
+* Each job has a table of its keys, e.g. ``image``, ``rules`` and ``tags``. An option adds the workflow.
+* It marks an included project or component, whose version is no semantic version.
+* It writes a table of chosen keys for all jobs, also as JSON.
+
+
 .. _GLCI/Competitors/gitlab-ci-docs:
 
 gitlab-ci-docs
