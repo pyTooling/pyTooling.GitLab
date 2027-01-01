@@ -410,3 +410,148 @@ consumer can point at the place a finding comes from. A malformed file raises
 
    pyTooling.GitLab.PipelineFile.PipelineFileError: Variable 'A' has unknown key 'secret'.
      In '.gitlab-ci.yml:4'.
+
+
+.. _DATA/PipelineFile/Competitors:
+
+Competing Solutions
+*******************
+
+pydantic-gitlab and gitlab-cicd-python-wrapper read a pipeline file into an object model, as pyTooling.GitLab does. The
+other packages check a pipeline file, or write one. None of them reads a pipeline's run.
+
+.. _DATA/PipelineFile/Competitors/pydantic-gitlab:
+
+pydantic-gitlab
+===============
+
+Source: :gh:`pydantic-gitlab <johnlepikhin/pydantic-gitlab>`, on PyPI as :pypi:`pydantic-gitlab`. Version 0.2.5,
+compared in January 2027.
+
+.. rubric:: Disadvantages
+
+* Its model knows neither the line of an element nor its parent.
+* ``extends`` isn't resolved, included files aren't read, and a hidden job is a dictionary. A reference within a
+  referred key isn't resolved.
+* Its YAML loader reads a single document. So a program splits a file having a header with ``spec``.
+* It doesn't find jobs needing each other in a cycle, and rejects a need of a job in a parent pipeline.
+
+.. rubric:: Standoff
+
+* It reads a pipeline file into objects: the inputs, the variables, the includes, the workflow and the jobs with their
+  rules and needs.
+* It replaces a ``!reference`` tag by the key it refers to.
+* It can check that a job needs only jobs of the file.
+
+.. rubric:: Advantages
+
+* It writes a pipeline file. So a program can change a file, or create a new one. Comments are lost.
+* Its model has more keys of a job, e.g. ``cache``, ``artifacts``, ``release`` and ``retry``, and keeps unknown ones.
+* It runs on Python 3.9 or newer.
+
+
+.. _DATA/PipelineFile/Competitors/gitlab-cicd-python-wrapper:
+
+gitlab-cicd-python-wrapper
+==========================
+
+Source: :gh:`gitlab-cicd-python-wrapper <szymonrychu/gitlab-cicd-python-wrapper>`, on PyPI as
+:pypi:`gitlab-cicd-python-wrapper`. Version 0.0.46, compared in January 2027.
+
+.. rubric:: Disadvantages
+
+* Its model knows neither the line of an element nor its parent.
+* ``extends`` and ``!reference`` aren't resolved, and included files aren't read.
+* The names in ``needs`` aren't checked.
+* It rejects some forms GitLab allows, e.g. a ``script`` of a single string, a number as value of a variable, or the
+  keys ``only`` and ``except``.
+* A file it has read is written back as it was read. A change of the model isn't written.
+
+.. rubric:: Standoff
+
+* It reads a pipeline file into objects: the variables, the workflow and the jobs with their rules and needs.
+* It reads the template of a component with its inputs, and checks that a default is one of the options.
+
+.. rubric:: Advantages
+
+* It writes a pipeline file created by a program. Writing a file it has read keeps the comments.
+* It checks the values given to a component's inputs, and inserts them into the jobs. So a program gets the pipeline a
+  component creates.
+* Its model has more keys of a job, e.g. ``cache``, ``artifacts`` and ``secrets``. An unknown key is an error.
+* It has a command line program and a pre-commit hook checking a file.
+
+
+.. _DATA/PipelineFile/Competitors/JSONSchema:
+
+JSON Schema
+===========
+
+Source: GitLab's own `schema of a pipeline file
+<https://gitlab.com/gitlab-org/gitlab/-/raw/master/app/assets/javascripts/editor/schema/ci.json>`__, which its pipeline
+editor uses, checked by e.g. :pypi:`check-jsonschema`. Version 0.40.0, compared in January 2027.
+
+.. rubric:: Disadvantages
+
+* A file is validated against the schema. A program reading it gets nested dictionaries and lists.
+* The schema knows neither the line of an element nor its parent, and doesn't resolve ``extends``, ``include`` or
+  ``!reference``.
+* check-jsonschema names a wrong element by its path, e.g. ``$.build.script``, not by its line.
+
+.. rubric:: Standoff
+
+* The schema describes the inputs in the header's ``spec``, too.
+
+.. rubric:: Advantages
+
+* The schema is GitLab's, so a file is checked the same way as in GitLab's pipeline editor.
+* It describes every key of a job, e.g. ``cache``, ``secrets`` and ``release``. An unknown key is an error.
+
+
+.. _DATA/PipelineFile/Competitors/Linters:
+
+Linters
+=======
+
+Source: :pypi:`gitlab-ci-verify` and :pypi:`gitlab-lint`. Versions 3.0.2 and 0.4.0, compared in January 2027.
+
+.. rubric:: Disadvantages
+
+* They report findings, not a model. gitlab-ci-verify has Python functions, too, which return the findings as objects.
+* gitlab-lint sends the file to GitLab's API to be checked; gitlab-ci-verify runs a compiled program installed from
+  PyPI.
+* gitlab-lint needs the ID of a project: without one, it asks an endpoint, which GitLab removed in version 16.0. It
+  doesn't verify the server's certificate, unless ``--verify`` is given.
+
+.. rubric:: Standoff
+
+* gitlab-ci-verify names the file and the line of a finding, and reads the local files a file includes.
+
+.. rubric:: Advantages
+
+* Both check a file against GitLab itself, which also reads the included files of other projects, templates and
+  components.
+* gitlab-ci-verify checks a job's scripts with ShellCheck.
+* A project can add checks of its own to gitlab-ci-verify, as policies written in Rego.
+
+
+.. _DATA/PipelineFile/Competitors/Generators:
+
+Pipeline Generators
+===================
+
+Source: :pypi:`gcip` (the GitLab CI Python Library). Version 9.2.3, compared in January 2027.
+
+.. rubric:: Disadvantages
+
+* It writes a pipeline file from Python code, but doesn't read one.
+* It needs the packages ``boto3``, ``pyaml``, ``setuptools-git-versioning``, ``semver`` and ``python-gitlab``.
+
+.. rubric:: Standoff
+
+* It has classes for a pipeline, its jobs, their rules and their needs.
+
+.. rubric:: Advantages
+
+* A dynamic pipeline - e.g. for a child pipeline - is generated by a program instead of being written by hand.
+* Jobs are grouped in a sequence. A sequence can be used several times, and a setting is applied to all its jobs at
+  once.

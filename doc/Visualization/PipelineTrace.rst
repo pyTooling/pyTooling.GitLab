@@ -146,3 +146,40 @@ The drawing needs the extra ``diagram`` (see :ref:`DEP/diagram`).
    A merge request pipeline of the GitLab Development Kit
    (`pipeline 2954836704 <https://gitlab.com/gitlab-org/gitlab-development-kit/-/pipelines/2954836704>`__), drawn as
    above from the recorded payloads in :file:`tests/data/Runs/GitLabDevelopmentKit.json`.
+
+
+.. _VIS/PipelineTrace/Competitors:
+
+Competing Solutions
+*******************
+
+The client of the REST API compared at :ref:`Pipeline Run <DATA/PipelineRun/Competitors>` reads a pipeline, but
+converts it into no trace.
+
+.. _VIS/PipelineTrace/Competitors/Collector:
+
+OpenTelemetry Collector
+=======================
+
+Source: the :gh:`GitLab receiver <open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/gitlabreceiver>` of
+the OpenTelemetry Collector. Version 0.167.0, compared in January 2027.
+
+.. rubric:: Disadvantages
+
+* It is part of a service, which GitLab's webhooks must reach. It is written in Go, so a Python program can't use it as
+  a library.
+* It gets a pipeline, when it completes. A pipeline completed before the service was set up has no trace.
+* A matrix has no timespan. A child pipeline or another project's pipeline has a trace of its own. The pipeline
+  starting it is an attribute only.
+* The time a job was queued is an attribute of the job, not a timespan.
+* It draws no chart. That is done by a trace viewer.
+
+.. rubric:: Standoff
+
+* A pipeline and its jobs are timespans, with attributes of OpenTelemetry's semantic conventions.
+
+.. rubric:: Advantages
+
+* Once set up, it traces each pipeline without a job or a program reading it.
+* Each stage is a timespan, too.
+* If enabled, a trace has the author and the message of the commit, and the user starting the pipeline as attributes.
